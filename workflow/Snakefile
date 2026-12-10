@@ -1,0 +1,11 @@
+configfile: "config/config.yaml"
+
+include: "rules/reads.smk"
+include: "rules/simple_hic.smk"
+
+
+rule all:
+    input:
+        collect(rules.fastqc.output,species=["dtri","daur"]),
+        collect(rules.trimmomatic_hic.output,species=["dtri","daur"]),
+        collect(rules.simple_hic_juicertools_pre.output,species=["dtri","daur"]),
